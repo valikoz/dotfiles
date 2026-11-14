@@ -64,13 +64,23 @@
             (set (make-local-variable 'face-remapping-alist)
                  '((default :height 1.1)))))
 
+;; TODO: check emacs version
 (global-set-key (kbd "C-,") 'duplicate-line)
 (global-set-key (kbd "C-c ,") 'duplicate-line)
+
 (global-set-key (kbd "C-c w") 'whitespace-mode)
 
-(require 'move-text)
+(require 'move-text) ;; move-text.el module under lisp-dir
 (global-set-key (kbd "M-n") 'move-text-down)
 (global-set-key (kbd "M-p") 'move-text-up)
+
+(defun zathura-synctex-forward(pdf-file-name)
+  (interactive "fEnter file name: ")
+  (async-shell-command
+   (format "zathura --synctex-forward %d:0:\"%s\" -x \"emacsclient +%%{line} %%{input}\" %s" (line-number-at-pos) (buffer-file-name) pdf-file-name)
+   ))
+
+(add-hook 'c-mode-hook (lambda () (c-toggle-comment-style -1)))
 
 ;; Load emacs Custom-settings
 (load-file custom-file)
@@ -86,18 +96,16 @@
       (package-install package))))
 
 (ensure-installed 'multiple-cursors)
-
 (global-set-key (kbd "C-S-c C-S-c") 'mc/edit-lines)
 (global-set-key (kbd "C->")         'mc/mark-next-like-this)
 (global-set-key (kbd "C-<")         'mc/mark-previous-like-this)
 (global-set-key (kbd "C-c C-<")     'mc/mark-all-like-this)
 (global-set-key (kbd "C-\"")        'mc/skip-to-next-like-this)
+(global-set-key (kbd "C-:")         'mc/skip-to-previous-like-this)
 
-(add-to-list 'auto-mode-alist '("\\.tsx\\'" . js-jsx-mode))
-(add-hook 'c-mode-hook (lambda () (c-toggle-comment-style -1)))
+(ensure-installed 'yasnippet)
+(setq yas/triggers-in-field nil)
+(yas-global-mode 1)
 
-(defun zathura-synctex-forward(pdf-file-name)
-  (interactive "fEnter file name: ")
-  (async-shell-command
-   (format "zathura --synctex-forward %d:0:\"%s\" -x \"emacsclient +%%{line} %%{input}\" %s" (line-number-at-pos) (buffer-file-name) pdf-file-name)
-   ))
+(ensure-installed 'company)
+(define-key global-map (kbd "C-.") 'company-files)

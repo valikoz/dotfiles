@@ -53,7 +53,7 @@ set splitkeep=screen
 set splitright
 set swapfile
 set tabstop=2
-set timeout timeoutlen=3000 ttimeoutlen=100
+set timeout timeoutlen=3000 ttimeoutlen=10 "short ttimeoutlen breaks C-N C-\\
 set title
 set undofile
 set updatetime=300
@@ -122,6 +122,8 @@ function! Synctex(filepath)
 endfunction
 
 command -nargs=1 -complete=file Synctex :call Synctex(fnamemodify(<q-args>, ":p"))
+
+abbr reutrn return
 
 nnoremap <space>w <Cmd>w<CR>
 nnoremap <space>m <Cmd>make!<CR>

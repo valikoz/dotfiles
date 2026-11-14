@@ -16,8 +16,8 @@
  '(global-visual-wrap-prefix-mode t)
  '(indent-tabs-mode nil)
  '(package-selected-packages
-   '(diff-hl magit magit-section multiple-cursors transient with-editor
-             yasnippet))
+   '(company diff-hl magit magit-section multiple-cursors transient
+             with-editor yasnippet))
  '(vc-follow-symlinks t))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
