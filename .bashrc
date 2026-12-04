@@ -13,7 +13,7 @@ PS1='[\u@\h \W]\$ '
 export EDITOR='vim'
 export PAGER='less'
 export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/usr/local/lib:$HOME/.local/lib64/"
 PATH="$PATH:$HOME/.local/bin"
 
 export MANPATH="$MANPATH:$HOME/.local/share/man"

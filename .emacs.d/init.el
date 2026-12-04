@@ -19,6 +19,7 @@
 
 (setq ring-bell-function 'ignore)
 
+(scroll-bar-mode 0)
 (tool-bar-mode 0)
 (show-paren-mode 1)
 (savehist-mode 1)
@@ -39,7 +40,7 @@
   ))
 
 (add-to-list 'default-frame-alist
-             `(font . ,(format "JetBrainsMonoNL NF %d" default-font-size)))
+             `(font . ,(format "JetBrainsMonoNL %d" default-font-size)))
 
 ;; (set-face-attribute 'line-number nil :inherit '(shadow default))
 ;; (set-face-attribute 'line-number-current-line nil :inherit '(default) :slant 'normal)
@@ -80,7 +81,8 @@
    (format "zathura --synctex-forward %d:0:\"%s\" -x \"emacsclient +%%{line} %%{input}\" %s" (line-number-at-pos) (buffer-file-name) pdf-file-name)
    ))
 
-(add-hook 'c-mode-hook (lambda () (c-toggle-comment-style -1)))
+;; (add-hook 'c-mode-hook (lambda () (c-toggle-comment-style -1)))
+(add-hook 'c-mode-hook (lambda () (c-set-style "stroustrup")))
 
 ;; Load emacs Custom-settings
 (load-file custom-file)

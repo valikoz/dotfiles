@@ -3,7 +3,7 @@
 filetype plugin indent on
 syntax on
 
-" set autochdir
+set autochdir
 if exists("&autocomplete")
   set autocomplete
 endif
@@ -72,6 +72,8 @@ if has('unix')
   set undodir=~/.vim/undo
 endif
 
+" let g:loaded_netrw = 1
+" let g:loaded_netrwPlugin = 1
 let g:netrw_banner=0
 let g:netrw_keepdir=0
 " let g:netrw_hide=1
