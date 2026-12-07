@@ -40,7 +40,7 @@
   ))
 
 (add-to-list 'default-frame-alist
-             `(font . ,(format "JetBrainsMonoNL %d" default-font-size)))
+             `(font . ,(format "CascadiaCode %d" default-font-size)))
 
 ;; (set-face-attribute 'line-number nil :inherit '(shadow default))
 ;; (set-face-attribute 'line-number-current-line nil :inherit '(default) :slant 'normal)
@@ -111,3 +111,4 @@
 
 (ensure-installed 'company)
 (define-key global-map (kbd "C-.") 'company-files)
+(put 'upcase-region 'disabled nil)

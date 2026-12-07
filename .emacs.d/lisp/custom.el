@@ -7,7 +7,7 @@
  '(c-basic-offset 4)
  '(column-number-mode t)
  '(compile-command "")
- '(custom-enabled-themes '(modus-vivendi))
+ '(custom-enabled-themes '(brno))
  '(custom-safe-themes
    '("55c81b8ddb2b6c3fa502b1ff79fa8fed6affe362447d5e72388c7d160a2879d0"
      default))

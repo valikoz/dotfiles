@@ -176,6 +176,8 @@ hide_edge_borders both
 
 bindsym $mod+Shift+o exec "zenity --file-selection"
 for_window [class="zenity"] floating enable
+bindsym $mod+Shift+n exec "naut --file-selection"
+for_window [class="naut"] floating enable
 bindsym $mod+Shift+b exec "boomer"
 bindsym Print exec "LD_LIBRARY_PATH=$HOME/.local/lib64/ maim -s | xclip -selection clipboard -t image/png"
 bindsym Ctrl+Print exec "LD_LIBRARY_PATH=$HOME/.local/lib64/ maim $HOME/Pictures/Screenshot_$(date +%Y%m%d-%H%M%S).png && xclip -selection clipboard -t image/png"
