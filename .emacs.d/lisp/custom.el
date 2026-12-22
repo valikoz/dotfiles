@@ -9,7 +9,8 @@
  '(column-number-mode t)
  '(custom-enabled-themes '(brno))
  '(custom-safe-themes
-   '("19feeaa3d6d529a0b75da10da8d9cf20a68ee156e04fcc084e80f1aa6bd4a6ed"
+   '("6ddb773731effdf2541259142aa2cc134ad1f2ac80a4ab8b84165c07d3f5ffc9"
+     "19feeaa3d6d529a0b75da10da8d9cf20a68ee156e04fcc084e80f1aa6bd4a6ed"
      default))
  '(display-line-numbers-type 'relative)
  '(global-display-line-numbers-mode nil)
